@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Mobile metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- Site Metas -->
+    <title> Login - GREEN BASKET</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/x-icon">
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+    <!-- Custom styles -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}" />
+    <!-- Responsive styles -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/responsive.css') }}" />
+    <!-- Custom Login CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/login.css') }}" />
+    <style>
+        /* Custom styles for the login page */
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            margin-bottom: 40px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            margin: auto; /* Center the login box */
+            margin-top: 50px; /* Add space above the box */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .toggle-link {
+            font-weight: bold;
+            cursor: pointer;
+            color: #007bff;
+        }
+
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero_area">
+        <!-- Header section -->
+        <header class="header_section">
+            <nav class="navbar navbar-expand-lg custom_nav-container">
+                <a class="navbar-brand" href="{{ url_for('home') }}">
+
+                    <span>GREEN BASKET</span>
+                </a>
+                <div class="collapse navbar-collapse innerpage_navbar" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('shop') }}">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('why') }}">Why Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('store') }}">Store</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a></li>
+                    </ul>
+                    <div class="user_option">
+                        <a href="{{ url_for('login') }}">
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                            <span>Login</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    </div>
+    
+    <!-- Login Section -->
+    <section class="why_section layout_padding">
+        <div class="container">
+            <div class="heading_container heading_center">
+                <h2>LOGIN</h2>
+            </div>
+            <div class="login-container">
+                <div id="loginForm">
+                    <form method="post" action="/login">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" class="form-control" id="password"  name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember Me</label>
+                        </div>
+                        <button type="submit" class="btn-custom">Login</button>
+                        <div class="register-link">
+                            <span>Don't have an account? <span class="toggle-link" onclick="toggleForms()">Register</span></span>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="registerForm" class="hidden">
+                    <h2 class="text-center">Register</h2>
+                    <form method="post" action="/register">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" class="form-control" id="regEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" class="form-control" id="regPassword"  name="password"  required>
+                        </div>
+                        <button type="submit" class="btn-custom">Register</button>
+                        <div class="register-link">
+                            <span>Already have an account? <span class="toggle-link" onclick="toggleForms()">Login</span></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer / Info Section -->
+    <section class="info_section layout_padding2-top">
+        <div class="info_container">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 col-lg-3">
+                        <h6>ABOUT US</h6>
+                        <p>At Green Basket, we’re passionate about delivering fresh, high-quality groceries to your door. Committed to sustainability and supporting local farmers, we strive to make healthy living easy and enjoyable for all. Thank you for choosing us as your trusted grocery partner!</p>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <h6>NEED HELP?</h6>
+                        <p>We’re here for you! If you have any questions or need assistance with your order, don’t hesitate to reach out. Our friendly customer service team is ready to help you make the most of your Green Basket experience. Contact us anytime!</p>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <h6>CONTACT US</h6>
+                        <div class="info_link-box">
+                            <a href="#"><i class="fa fa-map-marker"></i> Vaishali Nagar, Jaipur</a>
+                            <a href="#"><i class="fa fa-phone"></i> +91 9571227901</a>
+                            <a href="#"><i class="fa fa-envelope"></i> naman.officialgupta@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/jquery-3.4.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.js') }}"></script>
+    <script>
+        function toggleForms() {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('registerForm').classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>

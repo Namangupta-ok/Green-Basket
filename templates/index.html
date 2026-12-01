@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/x-icon">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <title>
+    GREEN BASKET
+  </title>
+
+  <!-- Slider stylesheet -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+  
+  <!-- Bootstrap core large CSS -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap-large.css') }}" />
+  
+  
+  <!-- Bootstrap core CSS via CDN -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+  <!-- Custom styles for this template -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <!-- Responsive style -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/responsive.css') }}" />
+</head>
+<style>
+.cart-container {
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.item-details {
+  flex-grow: 1;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls input {
+  width: 40px;
+  text-align: center;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.remove-item {
+  background-color: #ff4d4d;
+}
+
+.remove-item:hover {
+  background-color: #e60000;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2em;
+  margin-top: 20px;
+}
+
+.checkout-btn {
+  background-color: #28a745;
+}
+
+.checkout-btn:hover {
+  background-color: #218838;
+}
+
+.bill-container, .payment-container, .upi-container, .cod-form {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cod-form input {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.bill-details {
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+.bill-details p {
+  margin: 5px 0;
+}
+
+.bill-details .total {
+  font-weight: bold;
+}
+
+.bill-container h3 {
+  margin-bottom: 20px;
+}
+.upi-form input {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.alert {
+  padding: 10px;
+  margin: 10px 20px;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+</style>
+<body>
+  <div class="hero_area">
+    <!-- Header Section -->
+    <header class="header_section">
+      <nav style="z-index: 1000;" class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+          <span>GREEN BASKET</span>
+        </a>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item active">
+              <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('shop') }}">Shop<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('store') }}">Store</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('why') }}">Why Us</a>
+            </li>
+           
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a>
+            </li>
+          </ul>
+          <div class="user_option">
+            <a href="{{ url_for('login') if not username else url_for('logout') }}">
+              <i class="fa fa-user" aria-hidden="true"></i>
+              <span>{{ 'Logout' if username else 'Login' }}</span>
+            </a>
+          
+            <button class="btn btn-danger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </button>
+          </div>
+          
+        </div>  
+      </nav>  
+
+      
+      <!-- cart -->
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title text-center fw-bold" style="font-size: 2rem; color: green;" id="offcanvasExampleLabel">
+            GREEN BASKET
+        </h5>
+        
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="cart-container">
+            <h2>Your Cart</h2>
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="product-image.jpg" alt="Product Image" class="product-image">
+                    <div class="item-details">
+                        <h3>Product Name</h3>
+                        <p>$<span class="price" data-price="10.00">10.00</span></p>
+                        <div class="quantity-controls">
+                            <button class="decrease">-</button>
+                            <input type="number" value="1" class="quantity" min="1">
+                            <button class="increase">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item">Remove</button>
+                </div>
+            </div>
+            <div class="cart-total">
+                <p>Total: $<span id="total-price">10.00</span></p>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    
+        <div class="bill-container" id="bill-container">
+            <h3>Bill Summary</h3>
+            <div class="bill-details" id="bill-details"></div>
+        </div>
+    
+        <div class="payment-container" id="payment-container">
+            <h3>Payment Options</h3>
+            <button id="upi-btn">Pay with UPI</button>
+            <button id="cod-btn">Cash on Delivery</button>
+        </div>
+    
+        <div class="upi-container" id="upi-container">
+          <h3>Scan to Pay</h3>
+          <img src="{{ url_for('static', filename='images/qrcode.png') }}" alt="UPI QR Code" width="200"><br><br><br>
+          
+          <div class="upi-form" id="upi-form">
+            <h3>Enter Delivery Details</h3>
+            <form action="{{ url_for('submit_delivery') }}" method="POST">
+              <input type="text" name="address" id="address" placeholder="Address" required>
+              <input type="text" name="city" id="city" placeholder="City" required>
+              <input type="text" name="state" id="state" placeholder="State" required>
+              <input type="tel" name="mobile" id="mobile" placeholder="Mobile Number" required>
+              <input type="text" name="no-of-days" placeholder="No. of Days" required>
+              <button type="submit">Confirm Order</button>
+            </form>
+          </div>
+        </div>
+        
+
+        <form action="{{ url_for('submit_delivery') }}" method="POST">
+          <div class="cod-form" id="cod-form">
+            <h3>Enter Delivery Details</h3>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <input type="text" name="no-of-days" placeholder="No. of Days" required>
+            <button type="submit">Confirm Order</button>
+          </div>
+        </form>
+        
+        
+
+    
+      </div>
+    </header>
+<!-- slider section -->
+
+<section class="slider_section">
+  <div class="slider_container">
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-7">
+                <div class="detail-box">
+                  <h1>
+                    Welcome To Our <br>
+                    GREEN BASKET
+                  </h1>
+                  <p>
+                    Your one-stop shop for fresh, sustainable groceries! Discover a wide selection of organic produce, local products, and everyday essentials, all carefully curated to nourish you and the planet. Shop with us and enjoy quality you can trust!
+                  </p>
+                  <a href="{{ url_for('contact') }}">
+                    Contact Us
+                  </a>
+                </div>
+              </div>
+              <div class="col-md-5 ">
+                <div class="img-box">
+                  <img src= "{{ url_for('static', filename='images/slider-img.png') }}" alt="">
+      
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item ">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-7">
+                <div class="detail-box">
+                  <h1>
+                    Welcome To Our <br>
+                    GREEN BASKET
+                  </h1>
+                  <p>
+                    Your one-stop shop for fresh, sustainable groceries! Discover a wide selection of organic produce, local products, and everyday essentials, all carefully curated to nourish you and the planet. Shop with us and enjoy quality you can trust!
+                  </p>
+                  <a href="">
+                    Contact Us
+                  </a>
+                </div>
+              </div>
+              <div class="col-md-5 ">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/slider-img.png') }}" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item ">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-7">
+                <div class="detail-box">
+                  <h1>
+                    Welcome To Our <br>
+                    GREEN BASKET
+                  </h1>
+                  <p>
+                    Your one-stop shop for fresh, sustainable groceries! Discover a wide selection of organic produce, local products, and everyday essentials, all carefully curated to nourish you and the planet. Shop with us and enjoy quality you can trust!
+                  </p>
+                  <a href="">
+                    Contact Us
+                  </a>
+                </div>
+              </div>
+              <div class="col-md-5 ">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/slider-img.png') }}" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel_btn-box">
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+          <i class="fa fa-arrow-left" aria-hidden="true"></i>
+          <span class="sr-only">Previous</span>
+        </a>
+        <img src="{{ url_for('static', filename='images/line.png') }}" alt="">
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+          <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Shop Section -->
+    <section class="shop_section layout_padding">
+      <div class="container">
+        <div class="heading_container heading_center">
+          <h2>Latest Products</h2>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p5.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>Yoga Bar High Protein Muesli</h6>
+                  <h6>Price <span>316</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p6.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>Now Healthy Masala Tofu</h6>
+                  <h6>Price <span>40</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p7.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>MTR (Seviyan) Regular Vermicelli</h6>
+                  <h6>Price <span>73</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p1.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>Samyang Ramen Instant Noodles</h6>
+                  <h6>Price <span>140</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p2.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>Natkhat  Wheat Puffs - Pack of 2</h6>
+                  <h6>Price <span>74</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p3.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6> Maggi Special Masala Spicy</h6>
+                  <h6>Price <span>216</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p4.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>  Amul Lactose <br> Milk</h6>
+                  <h6>Price <span>25</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="{{ url_for('static', filename='images/p8.png') }}" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>iD Wheat Lachha Paratha</h6>
+                  <h6>Price <span>104</span></h6>
+                </div>
+                <div class="new"><span>New</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="saving_section ">
+      <div class="box">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="img-box">
+                <img src="{{ url_for('static', filename='images/saving-img.png') }}" alt="">
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="detail-box">
+                <div class="heading_container">
+                  <h2>
+                    Best Savings on <br>
+                    new arrivals
+                  </h2>
+                </div>
+                <p>
+                  Discover unbeatable savings on the freshest additions to our shelves! Explore our new arrivals and enjoy special discounts that make healthy choices even more affordable. Don’t miss out—your next favorite product might be just a click away!
+                </p>
+                <div class="btn-box">
+                <a href="{{ url_for('shop') }}" class="btn1">
+                    Buy Now
+                  </a>
+                 <!-- <a href="#" class="btn2">
+                    See More
+                  </a>-->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="why_section layout_padding">
+      <div class="container">
+          <div class="heading_container heading_center">
+              <h2>
+                  Why Shop With Us
+              </h2>
+          </div>
+          <div class="row justify-content-center gap-3"> <!-- Centering and spacing added -->
+              <div class="col-md-4">
+                  <div class="box ">
+                      <div class="img-box">
+                        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+                          <g>
+                            <g>
+                              <path d="M476.158,231.363l-13.259-53.035c3.625-0.77,6.345-3.986,6.345-7.839v-8.551c0-18.566-15.105-33.67-33.67-33.67h-60.392
+                           V110.63c0-9.136-7.432-16.568-16.568-16.568H50.772c-9.136,0-16.568,7.432-16.568,16.568V256c0,4.427,3.589,8.017,8.017,8.017
+                           c4.427,0,8.017-3.589,8.017-8.017V110.63c0-0.295,0.239-0.534,0.534-0.534h307.841c0.295,0,0.534,0.239,0.534,0.534v145.372
+                           c0,4.427,3.589,8.017,8.017,8.017c4.427,0,8.017-3.589,8.017-8.017v-9.088h94.569c0.008,0,0.014,0.002,0.021,0.002
+                           c0.008,0,0.015-0.001,0.022-0.001c11.637,0.008,21.518,7.646,24.912,18.171h-24.928c-4.427,0-8.017,3.589-8.017,8.017v17.102
+                           c0,13.851,11.268,25.119,25.119,25.119h9.086v35.273h-20.962c-6.886-19.883-25.787-34.205-47.982-34.205
+                           s-41.097,14.322-47.982,34.205h-3.86v-60.393c0-4.427-3.589-8.017-8.017-8.017c-4.427,0-8.017,3.589-8.017,8.017v60.391H192.817
+                           c-6.886-19.883-25.787-34.205-47.982-34.205s-41.097,14.322-47.982,34.205H50.772c-0.295,0-0.534-0.239-0.534-0.534v-17.637
+                           h34.739c4.427,0,8.017-3.589,8.017-8.017s-3.589-8.017-8.017-8.017H8.017c-4.427,0-8.017,3.589-8.017,8.017
+                           s3.589,8.017,8.017,8.017h26.188v17.637c0,9.136,7.432,16.568,16.568,16.568h43.304c-0.002,0.178-0.014,0.355-0.014,0.534
+                           c0,27.996,22.777,50.772,50.772,50.772s50.772-22.776,50.772-50.772c0-0.18-0.012-0.356-0.014-0.534h180.67
+                           c-0.002,0.178-0.014,0.355-0.014,0.534c0,27.996,22.777,50.772,50.772,50.772c27.995,0,50.772-22.776,50.772-50.772
+                           c0-0.18-0.012-0.356-0.014-0.534h26.203c4.427,0,8.017-3.589,8.017-8.017v-85.511C512,251.989,496.423,234.448,476.158,231.363z
+                            M375.182,144.301h60.392c9.725,0,17.637,7.912,17.637,17.637v0.534h-78.029V144.301z M375.182,230.881v-52.376h71.235
+                           l13.094,52.376H375.182z M144.835,401.904c-19.155,0-34.739-15.583-34.739-34.739s15.584-34.739,34.739-34.739
+                           c19.155,0,34.739,15.583,34.739,34.739S163.99,401.904,144.835,401.904z M427.023,401.904c-19.155,0-34.739-15.583-34.739-34.739
+                           s15.584-34.739,34.739-34.739c19.155,0,34.739,15.583,34.739,34.739S446.178,401.904,427.023,401.904z M495.967,299.29h-9.086
+                           c-5.01,0-9.086-4.076-9.086-9.086v-9.086h18.171V299.29z" />
+                            </g>
+                          </g>
+                          <g>
+                            <g>
+                              <path d="M144.835,350.597c-9.136,0-16.568,7.432-16.568,16.568c0,9.136,7.432,16.568,16.568,16.568
+                           c9.136,0,16.568-7.432,16.568-16.568C161.403,358.029,153.971,350.597,144.835,350.597z" />
+                            </g>
+                          </g>
+                          <g>
+                            <g>
+                              <path d="M427.023,350.597c-9.136,0-16.568,7.432-16.568,16.568c0,9.136,7.432,16.568,16.568,16.568
+                           c9.136,0,16.568-7.432,16.568-16.568C443.591,358.029,436.159,350.597,427.023,350.597z" />
+                            </g>
+                          </g>
+                          <g>
+                            <g>
+                              <path d="M332.96,316.393H213.244c-4.427,0-8.017,3.589-8.017,8.017s3.589,8.017,8.017,8.017H332.96
+                           c4.427,0,8.017-3.589,8.017-8.017S337.388,316.393,332.96,316.393z" />
+                            </g>
+                          </g>
+                          <g>
+                            <g>
+                              <path d="M127.733,282.188H25.119c-4.427,0-8.017,3.589-8.017,8.017s3.589,8.017,8.017,8.017h102.614
+                           c4.427,0,8.017-3.589,8.017-8.017S132.16,282.188,127.733,282.188z" />
+                            </g>
+                          </g>
+                          <g>
+                            <g>
+                              <path d="M278.771,173.37c-3.13-3.13-8.207-3.13-11.337,0.001l-71.292,71.291l-37.087-37.087c-3.131-3.131-8.207-3.131-11.337,0
+                           c-3.131,3.131-3.131,8.206,0,11.337l42.756,42.756c1.565,1.566,3.617,2.348,5.668,2.348s4.104-0.782,5.668-2.348l76.96-76.96
+                           C281.901,181.576,281.901,176.501,278.771,173.37z" />
+                            </g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                        </svg>
+                      </div>
+                      <div class="detail-box">
+                          <h5>
+                            Scheduled Delivery
+                          </h5>
+                          <p>
+                            Users can choose their preferred delivery time or opt for immediate delivery.
+                          </p>
+                      </div>
+                  </div>
+              </div>
+  
+              <div class="col-md-4">
+                  <div class="box ">
+                      <div class="img-box">
+                        <svg id="_30_Premium" height="512" viewBox="0 0 512 512" width="512" xmlns="http://www.w3.org/2000/svg" data-name="30_Premium">
+                          <g id="filled">
+                            <path d="m252.92 300h3.08a124.245 124.245 0 1 0 -4.49-.09c.075.009.15.023.226.03.394.039.789.06 1.184.06zm-96.92-124a100 100 0 1 1 100 100 100.113 100.113 0 0 1 -100-100z" />
+                            <path d="m447.445 387.635-80.4-80.4a171.682 171.682 0 0 0 60.955-131.235c0-94.841-77.159-172-172-172s-172 77.159-172 172c0 73.747 46.657 136.794 112 161.2v158.8c-.3 9.289 11.094 15.384 18.656 9.984l41.344-27.562 41.344 27.562c7.574 5.4 18.949-.7 18.656-9.984v-70.109l46.6 46.594c6.395 6.789 18.712 3.025 20.253-6.132l9.74-48.724 48.725-9.742c9.163-1.531 12.904-13.893 6.127-20.252zm-339.445-211.635c0-81.607 66.393-148 148-148s148 66.393 148 148-66.393 148-148 148-148-66.393-148-148zm154.656 278.016a12 12 0 0 0 -13.312 0l-29.344 19.562v-129.378a172.338 172.338 0 0 0 72 0v129.38zm117.381-58.353a12 12 0 0 0 -9.415 9.415l-6.913 34.58-47.709-47.709v-54.749a171.469 171.469 0 0 0 31.467-15.6l67.151 67.152z" />
+                            <path d="m287.62 236.985c8.349 4.694 19.251-3.212 17.367-12.618l-5.841-35.145 25.384-25c7.049-6.5 2.89-19.3-6.634-20.415l-35.23-5.306-15.933-31.867c-4.009-8.713-17.457-8.711-21.466 0l-15.933 31.866-35.23 5.306c-9.526 1.119-13.681 13.911-6.634 20.415l25.384 25-5.841 35.145c-1.879 9.406 9 17.31 17.367 12.618l31.62-16.414zm-53-32.359 2.928-17.615a12 12 0 0 0 -3.417-10.516l-12.721-12.531 17.658-2.66a12 12 0 0 0 8.947-6.5l7.985-15.971 7.985 15.972a12 12 0 0 0 8.947 6.5l17.658 2.66-12.723 12.535a12 12 0 0 0 -3.417 10.516l2.928 17.615-15.849-8.231a12 12 0 0 0 -11.058 0z" />
+                          </g>
+                        </svg>
+                      </div>
+                      <div class="detail-box">
+                          <h5>
+                            LOCAL STORE PICKUP
+                          </h5>
+                          <p>
+                            Choose your preferred local store from which you'd like to source your fresh groceries.
+                          </p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+    <!-- end why section -->
+  <!-- gift section -->
+
+  <section class="gift_section layout_padding-bottom">
+    <div class="box ">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-5">
+            <div class="img_container">
+              <div class="img-box">
+                <img src="{{ url_for('static', filename='images/gifts.png') }}" alt="">
+              
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="detail-box">
+              <div class="heading_container">
+                <h2>
+                  Gifts for your <br>
+                  loved ones
+                </h2>
+              </div>
+              <p>
+                Surprise your friends and family with thoughtful gifts from our curated selection! From gourmet treats to fresh produce, we have everything you need to make their day special. Show your love with the gift of freshness!
+              </p>
+              <div class="btn-box">
+                <a href="{{ url_for('shop') }}" class="btn1">
+                  Buy Now
+                </a>
+              <!--  <a href="#" class="btn2">
+                  See More
+                </a>-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- end gift section -->
+
+
+  <!-- contact section 
+
+  <section class="contact_section ">
+    <div class="container px-0">
+      <div class="heading_container ">
+        <h2 class="">
+          Contact Us
+        </h2>
+      </div>
+    </div>
+    <div class="container container-bg">
+      <div class="row">
+        <div class="col-lg-7 col-md-6 px-0">
+          <div class="map_container">
+            <div class="map-responsive">
+              <iframe src="{{ url_for('static', filename='images/p9.png') }}" 
+              
+ width="500" height="200" frameborder="0" style="border:0; width: 90%; height:90%" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5 px-0">
+          <form action="#">
+            <div>
+              <input type="text" placeholder="Name" />
+            </div>
+            <div>
+              <input type="email" placeholder="Email" />
+            </div>
+            <div>
+              <input type="text" placeholder="Phone" />
+            </div>
+            <div>
+              <input type="text" class="message-box" placeholder="Message" />
+            </div>
+            <div class="d-flex ">
+              <button>
+                SEND
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   end contact section -->
+
+  <!-- client section -->
+  <section class="client_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          Testimonial
+        </h2>
+      </div>
+    </div>
+    <div class="container px-0">
+      <div id="customCarousel2" class="carousel  carousel-fade" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="box">
+              <div class="client_info">
+                <div class="client_name">
+                  <h5>
+                    ZAID HABIB
+                  </h5>
+                 
+                </div>
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+              </div>
+              <p>
+                "I really appreciate the option to select a local store for my groceries. It makes shopping more convenient and personalized!"
+
+
+              </p>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <div class="box">
+              <div class="client_info">
+                <div class="client_name">
+                  <h5>
+                    AYON
+                  </h5>
+                  
+                </div>
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+              </div>
+              <p>
+                "I love the option that lets me order items for multiple days at once and set specific delivery times. It saves me so much time and makes daily ordering hassle-free!"
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel_btn-box">
+          <a class="carousel-control-prev" href="#customCarousel2" role="button" data-slide="prev">
+            <i class="fa fa-angle-left" aria-hidden="true"></i>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a class="carousel-control-next" href="#customCarousel2" role="button" data-slide="next">
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
+            <span class="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end client section -->
+
+  <!-- info section -->
+
+ <section class="info_section  layout_padding2-top">
+    <div class="social_container">
+      <div class="social_box">
+       
+      </div>
+    </div>
+    <div class="info_container ">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              ABOUT US
+            </h6>
+            <p>
+              At Green Basket, we’re passionate about delivering fresh, high-quality groceries to your door. Committed to sustainability and supporting local farmers, we strive to make healthy living easy and enjoyable for all. Thank you for choosing us as your trusted grocery partner!
+            </p>
+          </div>
+         
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              NEED HELP
+            </h6>
+            <p>
+              We’re here for you! If you have any questions or need assistance with your order, don’t hesitate to reach out. Our friendly customer service team is ready to help you make the most of your Green Basket experience. Contact us anytime!
+            </p>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              CONTACT US
+            </h6>
+            <div class="info_link-box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span> Vaishali Nagar, Jaipur </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>+91 9571227901</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span> naman.offcialgupta@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   
+
+  </section>
+
+  <!-- end info section -->
+
+
+  <script> const cartItems = document.querySelectorAll('.cart-item');
+    const totalPriceElement = document.getElementById('total-price');
+    const checkoutButton = document.querySelector('.checkout-btn');
+    const billContainer = document.getElementById('bill-container');
+    const billDetails = document.getElementById('bill-details');
+    const paymentContainer = document.getElementById('payment-container');
+    const upiContainer = document.getElementById('upi-container');
+    const codForm = document.getElementById('cod-form');
+
+    function updatePrice(item) {
+        const quantityInput = item.querySelector('.quantity');
+        const priceElement = item.querySelector('.price');
+        const quantity = parseInt(quantityInput.value);
+        const price = parseFloat(priceElement.dataset.price);
+        const total = quantity * price;
+
+        console.log(total)
+        
+        priceElement.innerText = total.toFixed(2);
+        updateTotalPrice();
+    }
+
+    function updateTotalPrice() {
+        let total = 0;
+        document.querySelectorAll('.cart-item').forEach(item => {
+            const price = parseFloat(item.querySelector('.price').innerText);
+            total += price;
+        });
+        totalPriceElement.innerText = total.toFixed(2);
+    }
+
+    function getIndianTime() {
+        return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    }
+
+    checkoutButton.addEventListener('click', () => {
+        let billContent = 
+            `<p><strong>Website Name:</strong> <span style="color: green;">Green Basket</span></p>
+            <p><strong>Date & Time:</strong> ${getIndianTime()}</p><hr>`;
+        
+        document.querySelectorAll('.cart-item').forEach(item => {
+            const productName = item.querySelector('h3').innerText;
+            const quantity = item.querySelector('.quantity').value;
+            const price = item.querySelector('.price').innerText;
+            billContent += 
+                `<p><strong>Product:</strong> ${productName}</p>
+                <p><strong>Quantity:</strong> ${quantity}</p>
+                <p><strong>Price:</strong> $${price}</p><hr>`;
+        });
+
+        const totalAmount = totalPriceElement.innerText;
+        billContent += 
+            `<p class="total"><strong>Total Amount:</strong> $${totalAmount}</p>
+            <p><strong>Custom Message:</strong> Thank you for shopping with <span style="color: green;">Green Basket</span>! We appreciate your support.</p>`;
+
+        billDetails.innerHTML = billContent;
+        billContainer.style.display = 'block';
+        paymentContainer.style.display = 'block';
+    });
+
+    document.getElementById('upi-btn').addEventListener('click', () => {
+        upiContainer.style.display = 'block';
+        codForm.style.display = 'none';
+    });
+
+    document.getElementById('cod-btn').addEventListener('click', () => {
+        codForm.style.display = 'block';
+        upiContainer.style.display = 'none';
+    });
+
+    document.getElementById('confirm-cod').addEventListener('click', () => {
+        alert('Order confirmed! Your groceries will be delivered soon.');
+    });
+    document.getElementById('confirm-upi').addEventListener('click', () => {
+        alert('Order confirmed! Your groceries will be delivered soon.');
+    });
+
+    cartItems.forEach(item => {
+        const increaseButton = item.querySelector('.increase');
+        const decreaseButton = item.querySelector('.decrease');
+        const quantityInput = item.querySelector('.quantity');
+        const priceElement = item.querySelector('.price');
+        const removeButton = item.querySelector('.remove-item');
+
+        const originalPrice = parseFloat(priceElement.innerText);
+        priceElement.dataset.price = originalPrice;
+
+        increaseButton.addEventListener('click', () => {
+            let quantity = parseInt(quantityInput.value);
+            quantityInput.value = quantity + 1;
+            updatePrice(item);
+        });
+
+        decreaseButton.addEventListener('click', () => {
+            let quantity = parseInt(quantityInput.value);
+            if (quantity > 1) {
+                quantityInput.value = quantity - 1;
+                updatePrice(item);
+            }
+        });
+
+        removeButton.addEventListener('click', () => {
+            item.remove();
+            updateTotalPrice();
+        });
+
+        quantityInput.addEventListener('change', () => {
+            if (quantityInput.value < 1) {
+                quantityInput.value = 1;
+            }
+            updatePrice(item);
+        });
+    });</script>
+    
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script> -->
+    <script src="{{ url_for('static', filename='js/jquery-3.4.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap-large.js') }}"></script>
+    <!-- <script src="{{ url_for('static', filename='js/bootstrap.js') }}"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+  </body>
+</html>

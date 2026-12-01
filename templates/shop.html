@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Green Basket</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <!-- Bootstrap core large CSS -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap-large.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style> 
+    /* Add this to your existing CSS file (style.css) */
+.cart-container {
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.item-details {
+  flex-grow: 1;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls input {
+  width: 40px;
+  text-align: center;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.remove-item {
+  background-color: #ff4d4d;
+}
+
+.remove-item:hover {
+  background-color: #e60000;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2em;
+  margin-top: 20px;
+}
+
+.checkout-btn {
+  background-color: #28a745;
+}
+
+.checkout-btn:hover {
+  background-color: #218838;
+}
+
+.bill-container, .payment-container, .upi-container, .cod-form {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cod-form input {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.bill-details {
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+.bill-details p {
+  margin: 5px 0;
+}
+
+.bill-details .total {
+  font-weight: bold;
+}
+
+.bill-container h3 {
+  margin-bottom: 20px;
+}
+.upi-form input {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.alert {
+  padding: 10px;
+  margin: 10px 20px;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+  </style>
+</head>
+
+<body>
+  <div class="hero_area">
+    <!-- Header Section -->
+    <header class="header_section">
+      <nav style="z-index: 1000;" class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+          <span>GREEN BASKET</span>
+        </a>
+        <div class="collapse navbar-collapse innerpage_navbar" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item ">
+              <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link" href="{{ url_for('shop') }}">Shop<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('store') }}">Store</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('why') }}">Why Us</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a>
+            </li>
+          </ul>
+          
+            <button class="btn btn btn-danger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title text-center fw-bold" style="font-size: 2rem; color: green;" id="offcanvasExampleLabel">
+      GREEN BASKET
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div class="cart-container">
+      <h2>Your Cart</h2>
+      <div class="cart-items">
+        <!-- Cart items will be dynamically inserted here -->
+      </div>
+      <div class="cart-total">
+        <p>Total: $<span id="total-price">0.00</span></p>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </div>
+
+    <div class="bill-container" id="bill-container">
+      <h3>Bill Summary</h3>
+      <div class="bill-details" id="bill-details"></div>
+    </div>
+
+    <div class="payment-container" id="payment-container">
+      <h3>Payment Options</h3>
+      <button id="upi-btn">Pay with UPI</button>
+      <button id="cod-btn">Cash on Delivery</button>
+    </div>
+
+    <div class="upi-container" id="upi-container">
+      <h3>Scan to Pay</h3>
+      <img src="{{ url_for('static', filename='images/qrcode.png') }}" alt="UPI QR Code" width="200"><br><br><br>
+
+      <div class="upi-form" id="upi-form">
+        <h3>Enter Delivery Details</h3>
+        <form action="{{ url_for('submit_delivery') }}" method="POST">
+          <input type="text" name="address" id="address" placeholder="Address" required>
+          <input type="text" name="city" id="city" placeholder="City" required>
+          <input type="text" name="state" id="state" placeholder="State" required>
+          <input type="tel" name="mobile" id="mobile" placeholder="Mobile Number" required>
+          <input type="text" name="no-of-days" placeholder="No. of Days" required>
+          <button type="submit">Confirm Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+        
+
+
+        <form action="{{ url_for('submit_delivery') }}" method="POST">
+          <div class="cod-form" id="cod-form">
+            <h3>Enter Delivery Details</h3>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <input type="text" name="no-of-days" placeholder="No. of Days" required>
+
+            <button type="submit">Confirm Order</button>
+          </div>
+        </form>
+        
+
+    
+      </div>
+    </header>
+      </div>
+
+    <!-- shop section -->
+    <section class="shop_section layout_padding">
+      <div class="container">
+        <div class="heading_container heading_center">
+          <h2>
+             Products
+          </h2>
+        </div>
+        <div class="row justify-content-center">
+          {% for product in products %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+              <div class="box">
+                <a href="#">
+                  <div class="img-box">
+                    <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+                  </div>
+                  <div class="detail-box">
+                    <h6>
+                      {{ product['name'] }}
+                    </h6>
+                    <h6>
+                      Price
+                      <span>
+                        {{ product['price'] }}
+                      </span>
+                    </h6>
+                  </div>
+                 <!-- <div class="new">
+                    <span>
+                      New
+                    </span>
+                  </div>-->
+                </a>
+
+                <!-- Add to Cart Button -->
+                <div class="cart-btn">
+                  <button class="btn btn-primary" 
+  onclick="addToCart(
+    '{{ product['name'].replace("'", "\\'") }}', 
+    {{ product['price'] }}, 
+    '{{ url_for('static', filename='images/' + product['image']) }}'
+  )">Add to Cart</button>
+
+
+                </div>
+
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <!-- end shop section -->
+
+    <!-- Footer Section -->
+    <section class="info_section layout_padding2-top">
+      <div class="social_container">
+        <div class="social_box">
+          <!-- Social media links can go here -->
+        </div>
+      </div>
+      <div class="info_container">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                ABOUT US
+              </h6>
+              <p>
+                At Green Basket, we’re passionate about delivering fresh, high-quality groceries to your door. Committed to sustainability and supporting local farmers, we strive to make healthy living easy and enjoyable for all. Thank you for choosing us as your trusted grocery partner!
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                NEED HELP
+              </h6>
+              <p>
+                We’re here for you! If you have any questions or need assistance with your order, don’t hesitate to reach out. Our friendly customer service team is ready to help you make the most of your Green Basket experience. Contact us anytime!
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                CONTACT US
+              </h6>
+              <div class="info_link-box">
+                <a href="">
+                  <i class="fa fa-map-marker" aria-hidden="true"></i>
+                  <span> Vaishali Nagar, Jaipur </span>
+                </a>
+                <a href="">
+                  <i class="fa fa-phone" aria-hidden="true"></i>
+                  <span>+91 9571227901</span>
+                </a>
+                <a href="">
+                  <i class="fa fa-envelope" aria-hidden="true"></i>
+                  <span>  naman.offcialgupta@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script> 
+      const cartItems = document.querySelectorAll('.cart-item');
+      const totalPriceElement = document.getElementById('total-price');
+      const checkoutButton = document.querySelector('.checkout-btn');
+      const billContainer = document.getElementById('bill-container');
+      const billDetails = document.getElementById('bill-details');
+      const paymentContainer = document.getElementById('payment-container');
+      const upiContainer = document.getElementById('upi-container');
+      const codForm = document.getElementById('cod-form');
+  
+      function updatePrice(item) {
+          const quantityInput = item.querySelector('.quantity');
+          const priceElement = item.querySelector('.price');
+          const quantity = parseInt(quantityInput.value);
+          const price = parseFloat(priceElement.dataset.price);
+          const total = quantity * price;
+  
+          console.log(total)
+          
+          priceElement.innerText = total.toFixed(2);
+          updateTotalPrice();
+      }
+  
+      function updateTotalPrice() {
+          let total = 0;
+          document.querySelectorAll('.cart-item').forEach(item => {
+              const price = parseFloat(item.querySelector('.price').innerText);
+              total += price;
+          });
+          totalPriceElement.innerText = total.toFixed(2);
+      }
+  
+      function getIndianTime() {
+          return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+      }
+  
+      checkoutButton.addEventListener('click', () => {
+          let billContent = 
+              `<p><strong>Website Name:</strong> <span style="color: green;">Green Basket</span></p>
+              <p><strong>Date & Time:</strong> ${getIndianTime()}</p><hr>`;
+          
+          document.querySelectorAll('.cart-item').forEach(item => {
+              const productName = item.querySelector('h3').innerText;
+              const quantity = item.querySelector('.quantity').value;
+              const price = item.querySelector('.price').innerText;
+              billContent += 
+                  `<p><strong>Product:</strong> ${productName}</p>
+                  <p><strong>Quantity:</strong> ${quantity}</p>
+                  <p><strong>Price:</strong> $${price}</p><hr>`;
+          });
+  
+          const totalAmount = totalPriceElement.innerText;
+          billContent += 
+              `<p class="total"><strong>Total Amount:</strong> $${totalAmount}</p>
+              <p><strong>Custom Message:</strong> Thank you for shopping with <span style="color: green;">Green Basket</span>! We appreciate your support.</p>`;
+  
+          billDetails.innerHTML = billContent;
+          billContainer.style.display = 'block';
+          paymentContainer.style.display = 'block';
+      });
+  
+      document.getElementById('upi-btn').addEventListener('click', () => {
+          upiContainer.style.display = 'block';
+          codForm.style.display = 'none';
+      });
+  
+      document.getElementById('cod-btn').addEventListener('click', () => {
+          codForm.style.display = 'block';
+          upiContainer.style.display = 'none';
+      });
+  
+      document.getElementById('confirm-cod').addEventListener('click', () => {
+          alert('Order confirmed! Your groceries will be delivered soon.');
+      });
+      document.getElementById('confirm-upi').addEventListener('click', () => {
+          alert('Order confirmed! Your groceries will be delivered soon.');
+      });
+  
+      cartItems.forEach(item => {
+          const increaseButton = item.querySelector('.increase');
+          const decreaseButton = item.querySelector('.decrease');
+          const quantityInput = item.querySelector('.quantity');
+          const priceElement = item.querySelector('.price');
+          const removeButton = item.querySelector('.remove-item');
+  
+          const originalPrice = parseFloat(priceElement.innerText);
+          priceElement.dataset.price = originalPrice;
+  
+          increaseButton.addEventListener('click', () => {
+              let quantity = parseInt(quantityInput.value);
+              quantityInput.value = quantity + 1;
+              updatePrice(item);
+          });
+  
+          decreaseButton.addEventListener('click', () => {
+              let quantity = parseInt(quantityInput.value);
+              if (quantity > 1) {
+                  quantityInput.value = quantity - 1;
+                  updatePrice(item);
+              }
+          });
+  
+          removeButton.addEventListener('click', () => {
+              item.remove();
+              updateTotalPrice();
+          });
+  
+          quantityInput.addEventListener('change', () => {
+              if (quantityInput.value < 1) {
+                  quantityInput.value = 1;
+              }
+              updatePrice(item);
+          });
+      });</script>
+
+    <script src="{{ url_for('static', filename='js/jquery-3.4.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap-large.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+
+    <script>
+      
+      function addToCart(productId) {
+        // Logic to handle adding to cart
+        console.log("Product ID", productId);
+        // You can use AJAX to send this information to the backend for processing
+        // Or, update the cart in the session
+      }
+    </script>
+    <script>
+  let cart = [];
+
+  function addToCart(name, price, imgSrc) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({ name, price, imgSrc, quantity: 1 });
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.querySelector('.cart-items');
+    container.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+
+      const div = document.createElement('div');
+      div.classList.add('cart-item');
+      div.innerHTML = `
+        <img src="${item.imgSrc}" alt="${item.name}" class="product-image">
+        <div class="item-details">
+          <h3>${item.name}</h3>
+          <p>$<span class="price" data-price="${item.price}">${item.price.toFixed(2)}</span></p>
+          <div class="quantity-controls">
+            <button class="decrease">-</button>
+            <input type="number" value="${item.quantity}" class="quantity" min="1">
+            <button class="increase">+</button>
+          </div>
+        </div>
+        <button class="remove-item">Remove</button>
+      `;
+
+      // Quantity buttons and input event listeners
+      div.querySelector('.decrease').onclick = () => {
+        if (item.quantity > 1) {
+          item.quantity--;
+          renderCart();
+        }
+      };
+
+      div.querySelector('.increase').onclick = () => {
+        item.quantity++;
+        renderCart();
+      };
+
+      div.querySelector('.quantity').onchange = (e) => {
+        let val = parseInt(e.target.value);
+        if (val >= 1) {
+          item.quantity = val;
+          renderCart();
+        }
+      };
+
+      div.querySelector('.remove-item').onclick = () => {
+        cart = cart.filter(i => i.name !== item.name);
+        renderCart();
+      };
+
+      container.appendChild(div);
+    });
+
+    document.getElementById('total-price').textContent = total.toFixed(2);
+  }
+
+  // Initialize empty cart on page load
+  renderCart();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/x-icon">
+
+
+  <title> Store - GREEN BASKET</title>
+
+  <!-- Slider stylesheet -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+
+   <!-- Bootstrap core large CSS -->
+   <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap-large.css') }}" />
+
+  <!-- Custom styles for this template -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <!-- Responsive style -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/responsive.css') }}" />
+
+  <style>.cart-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls input {
+    width: 40px;
+    text-align: center;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.remove-item {
+    background-color: #ff4d4d;
+}
+
+.remove-item:hover {
+    background-color: #e60000;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2em;
+    margin-top: 20px;
+}
+
+.checkout-btn {
+    background-color: #28a745;
+}
+
+.checkout-btn:hover {
+    background-color: #218838;
+}
+
+.bill-container, .payment-container, .upi-container, .cod-form {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cod-form input {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.bill-details {
+    margin-top: 20px;
+    font-size: 1.1em;
+}
+
+.bill-details p {
+    margin: 5px 0;
+}
+
+.bill-details .total {
+    font-weight: bold;
+}
+
+.bill-container h3 {
+    margin-bottom: 20px;
+}
+.upi-form input {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.alert {
+    padding: 10px;
+    margin: 10px 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+</style>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+  <div class="hero_area">
+    <!-- Header Section -->
+    <header class="header_section">
+      <nav  style="z-index: 1000;" class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+          <span>GREEN BASKET</span>
+        </a>
+        <div class="collapse navbar-collapse innerpage_navbar" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('home') }}">Home </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('shop') }}">Shop</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link" href="{{ url_for('store') }}">Store</a><span class="sr-only">(current)</span>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('why') }}">Why Us</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a>
+            </li>
+          </ul>
+          
+            <!-- <a href="#">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </a> -->
+            <button class="btn btn btn-danger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title text-center fw-bold" style="font-size: 2rem; color: green;" id="offcanvasExampleLabel">
+            GREEN BASKET
+        </h5>
+        
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="cart-container">
+            <h2>Your Cart</h2>
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="product-image.jpg" alt="Product Image" class="product-image">
+                    <div class="item-details">
+                        <h3>Product Name</h3>
+                        <p>$<span class="price" data-price="10.00">10.00</span></p>
+                        <div class="quantity-controls">
+                            <button class="decrease">-</button>
+                            <input type="number" value="1" class="quantity" min="1">
+                            <button class="increase">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item">Remove</button>
+                </div>
+            </div>
+            <div class="cart-total">
+                <p>Total: $<span id="total-price">10.00</span></p>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    
+        <div class="bill-container" id="bill-container">
+            <h3>Bill Summary</h3>
+            <div class="bill-details" id="bill-details"></div>
+        </div>
+    
+        <div class="payment-container" id="payment-container">
+            <h3>Payment Options</h3>
+            <button id="upi-btn">Pay with UPI</button>
+            <button id="cod-btn">Cash on Delivery</button>
+        </div>
+    
+        <div class="upi-container" id="upi-container">
+          <h3>Scan to Pay</h3>
+          <img src="{{ url_for('static', filename='images/qrcode.png') }}" alt="UPI QR Code" width="200"><br><br><br>
+          
+          <div class="upi-form" id="upi-form">
+            <h3>Enter Delivery Details</h3>
+            <form action="{{ url_for('submit_delivery') }}" method="POST">
+              <input type="text" name="address" id="address" placeholder="Address" required>
+              <input type="text" name="city" id="city" placeholder="City" required>
+              <input type="text" name="state" id="state" placeholder="State" required>
+              <input type="tel" name="mobile" id="mobile" placeholder="Mobile Number" required>
+              <input type="text" name="no-of-days" placeholder="No. of days" required>
+              <button type="submit">Confirm Order</button>
+            </form>
+          </div>
+        </div>
+        
+
+        <form action="{{ url_for('submit_delivery') }}" method="POST">
+          <div class="cod-form" id="cod-form">
+            <h3>Enter Delivery Details</h3>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <input type="text" name="no-of-days" placeholder="No. of Days" required>
+            <button type="submit">Confirm Order</button>
+          </div>
+        </form>
+        
+
+    
+      </div>
+    </header>
+  </div>
+  <!-- end hero area -->
+  
+        
+        <section class="shop_section layout_padding">
+          <div class="container">
+              <div class="heading_container heading_center">
+                  <h2>Local Store Pick-Up</h2>
+              </div>
+              <div class="row">
+                   
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Stores</title>
+                    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> <!-- Your custom CSS -->
+                    <style>
+                        .modal {
+                            display: none;
+                            position: fixed;
+                            z-index: 1;
+                            left: 0;
+                            top: 0;
+                            width: 100%;
+                            height: 100%;
+                            background-color: rgba(0, 0, 0, 0.5);
+                            overflow: auto;
+                        }
+                
+                        .modal-content {
+                            background-color: white;
+                            margin: 15% auto;
+                            padding: 20px;
+                            border: 1px solid #888;
+                            width: 80%;
+                        }
+                
+                        .close {
+                            color: #aaa;
+                            font-size: 28px;
+                            font-weight: bold;
+                            cursor: pointer;
+                        }
+                
+                        .close:hover,
+                        .close:focus {
+                            color: black;
+                            text-decoration: none;
+                            cursor: pointer;
+                        }
+                
+                        .grocery-list {
+                            display: flex;
+                            flex-wrap: wrap;
+                        }
+                
+                        .grocery-item {
+                            width: 30%;
+                            margin: 10px;
+                            padding: 10px;
+                            border: 1px solid #ddd;
+                            text-align: center;
+                        }
+                
+                        .grocery-item img {
+                            max-width: 100%;
+                            height: auto;
+                        }
+                
+                        .add-button {
+                            background-color: green;
+                            color: white;
+                            border: none;
+                            padding: 10px;
+                            cursor: pointer;
+                        }
+                
+                        .add-button:hover {
+                            background-color: darkgreen;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <!--<h1>Our Stores</h1>-->
+                    <div class="row">
+                        <!-- Loop through stores -->
+                        {% for store in stores %}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                          <div class="card" onclick="openModal('{{ store.name | lower }}Modal')">
+                            <p class="status">{{ store.status }}</p> <!-- Displays Open or Closed status -->
+                              <img src="{{ url_for('static', filename='images/' + store.image) }}" alt="{{ store.name }}" class="card-img">
+                              <div class="card-details">
+                                  <h3>{{ store.name }}</h3>
+                                  <p class="rating">{{ store.rating }} ★</p>
+                                  <p class="location">{{ store.location }}</p>
+                                  <p class="offer">{{ store.offer }} OFF</p>
+                                  <!-- View on Map Button -->
+                                  <button class="view-map-button" onclick="openMap('{{ store.location_url }}', event)">View on Map</button>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <!-- Modal for displaying the map -->
+                      <div id="mapModal" class="modal">
+                          <div class="modal-content">
+                              <span class="close" onclick="closeModal('mapModal')">&times;</span>
+                              <h2>Store Location</h2>
+                              <!-- Initially empty iframe -->
+                              <iframe id="storeMap" width="600" height="400" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                          </div>
+                      </div>
+                      
+                      <script>
+                          // Function to open the map modal and load the location into the iframe
+                          function openMap(locationUrl, event) {
+                              event.stopPropagation(); // Prevent the click from triggering the card modal
+                      
+                              // Set the iframe's source to the provided Google Maps URL
+        document.getElementById('storeMap').src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28463.128156513183!2d75.71685605310566!3d26.906953575567773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db49e043a7acb%3A0xdad09ace57371810!2sVaishali%20Nagar%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1740819053073!5m2!1sen!2sin";
+        
+                              
+                              // Show the map modal
+                              document.getElementById('mapModal').style.display = "block";
+                          }
+                      
+                          // Function to close any modal
+                          function closeModal(modalId) {
+                              document.getElementById(modalId).style.display = "none";
+                              
+                              // Optionally, clear the iframe's src when closing the map modal (to stop the map)
+                              if (modalId === "mapModal") {
+                                  document.getElementById('storeMap').src = "";
+                              }
+                          }
+                      </script>
+                      
+                            <!-- Modal for the store's products -->
+                            <div id="{{ store.name | lower }}Modal" class="modal">
+                                <div class="modal-content">
+                                    <span class="close" onclick="closeModal('{{ store.name | lower }}Modal')">&times;</span>
+                                    <h2>Available Groceries at {{ store.name }}</h2>
+                                    <div class="grocery-list">
+                                        {% for product in store_products[store.id] %}
+                                            <div class="grocery-item">
+                                                <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+                                                <p>{{ product['name'] }}</p>
+                                                <p>Rs.{{ product['price'] }}</p>
+                                                <button class="add-button" data-product-id="{{ product.id }}">Add to Cart</button>
+
+                                            </div>
+                                        {% else %}
+                                            <p>No products available for this store.</p>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                
+                    <!-- Add your custom scripts -->
+                    <script>
+                        function openModal(modalId) {
+                            document.getElementById(modalId).style.display = "block";
+                        }
+                
+                        function closeModal(modalId) {
+                            document.getElementById(modalId).style.display = "none";
+                        }
+                        
+                    </script>
+                </body>
+                </html>
+                
+              
+                  <!-- Add more store cards as needed -->
+              </div>
+      </section>
+      
+
+    <!-- info section -->
+
+  <section class="info_section  layout_padding2-top">
+    
+      </div>
+    </div>
+    <div class="info_container ">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              ABOUT US
+            </h6>
+            <p>
+              At Green Basket, we’re passionate about delivering fresh, high-quality groceries to your door. Committed to sustainability and supporting local farmers, we strive to make healthy living easy and enjoyable for all. Thank you for choosing us as your trusted grocery partner!
+            </p>
+          </div>
+          
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              NEED HELP
+            </h6>
+            <p>
+              We’re here for you! If you have any questions or need assistance with your order, don’t hesitate to reach out. Our friendly customer service team is ready to help you make the most of your Green Basket experience. Contact us anytime!
+            </p>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <h6>
+              CONTACT US
+            </h6>
+            <div class="info_link-box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span> Vaishali Nagar, Jaipur </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>+91 9571227901</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>  naman.offcialgupta@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </section>
+
+  <!-- end info section -->
+
+
+  <script> const cartItems = document.querySelectorAll('.cart-item');
+    const totalPriceElement = document.getElementById('total-price');
+    const checkoutButton = document.querySelector('.checkout-btn');
+    const billContainer = document.getElementById('bill-container');
+    const billDetails = document.getElementById('bill-details');
+    const paymentContainer = document.getElementById('payment-container');
+    const upiContainer = document.getElementById('upi-container');
+    const codForm = document.getElementById('cod-form');
+
+    function updatePrice(item) {
+        const quantityInput = item.querySelector('.quantity');
+        const priceElement = item.querySelector('.price');
+        const quantity = parseInt(quantityInput.value);
+        const price = parseFloat(priceElement.dataset.price);
+        const total = quantity * price;
+
+        console.log(total)
+        
+        priceElement.innerText = total.toFixed(2);
+        updateTotalPrice();
+    }
+
+    function updateTotalPrice() {
+        let total = 0;
+        document.querySelectorAll('.cart-item').forEach(item => {
+            const price = parseFloat(item.querySelector('.price').innerText);
+            total += price;
+        });
+        totalPriceElement.innerText = total.toFixed(2);
+    }
+
+    function getIndianTime() {
+        return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    }
+
+    checkoutButton.addEventListener('click', () => {
+        let billContent = 
+            `<p><strong>Website Name:</strong> <span style="color: green;">Green Basket</span></p>
+            <p><strong>Date & Time:</strong> ${getIndianTime()}</p><hr>`;
+        
+        document.querySelectorAll('.cart-item').forEach(item => {
+            const productName = item.querySelector('h3').innerText;
+            const quantity = item.querySelector('.quantity').value;
+            const price = item.querySelector('.price').innerText;
+            billContent += 
+                `<p><strong>Product:</strong> ${productName}</p>
+                <p><strong>Quantity:</strong> ${quantity}</p>
+                <p><strong>Price:</strong> $${price}</p><hr>`;
+        });
+
+        const totalAmount = totalPriceElement.innerText;
+        billContent += 
+            `<p class="total"><strong>Total Amount:</strong> $${totalAmount}</p>
+            <p><strong>Custom Message:</strong> Thank you for shopping with <span style="color: green;">Green Basket</span>! We appreciate your support.</p>`;
+
+        billDetails.innerHTML = billContent;
+        billContainer.style.display = 'block';
+        paymentContainer.style.display = 'block';
+    });
+
+    document.getElementById('upi-btn').addEventListener('click', () => {
+        upiContainer.style.display = 'block';
+        codForm.style.display = 'none';
+    });
+
+    document.getElementById('cod-btn').addEventListener('click', () => {
+        codForm.style.display = 'block';
+        upiContainer.style.display = 'none';
+    });
+
+    document.getElementById('confirm-cod').addEventListener('click', () => {
+        alert('Order confirmed! Your groceries will be delivered soon.');
+    });
+    document.getElementById('confirm-upi').addEventListener('click', () => {
+        alert('Order confirmed! Your groceries will be delivered soon.');
+    });
+
+    cartItems.forEach(item => {
+        const increaseButton = item.querySelector('.increase');
+        const decreaseButton = item.querySelector('.decrease');
+        const quantityInput = item.querySelector('.quantity');
+        const priceElement = item.querySelector('.price');
+        const removeButton = item.querySelector('.remove-item');
+
+        const originalPrice = parseFloat(priceElement.innerText);
+        priceElement.dataset.price = originalPrice;
+
+        increaseButton.addEventListener('click', () => {
+            let quantity = parseInt(quantityInput.value);
+            quantityInput.value = quantity + 1;
+            updatePrice(item);
+        });
+
+        decreaseButton.addEventListener('click', () => {
+            let quantity = parseInt(quantityInput.value);
+            if (quantity > 1) {
+                quantityInput.value = quantity - 1;
+                updatePrice(item);
+            }
+        });
+
+        removeButton.addEventListener('click', () => {
+            item.remove();
+            updateTotalPrice();
+        });
+
+        quantityInput.addEventListener('change', () => {
+            if (quantityInput.value < 1) {
+                quantityInput.value = 1;
+            }
+            updatePrice(item);
+        });
+    });</script>
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
+  </script>
+    <script src="{{ url_for('static', filename='js/bootstrap-large.js') }}"></script>
+  <script src="js/custom.js"></script>
+
+</body>
+
+</html>
