@@ -5,3 +5,8 @@ venv/
 .env
 *.log
 .DS_Store
+
+# macOS files
+.DS_Store
+._*
+__MACOSX/
